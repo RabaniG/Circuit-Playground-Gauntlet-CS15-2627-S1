@@ -22,4 +22,29 @@ while True:
     # - Processing data
     # - Updating outputs
     # - And so on
-    pass
+
+    # Photoresistor Night Light
+    from adafruit_circuitplayground.express import cpx
+    import time
+
+    DARK_THRESHOLD = 15
+    BRIGHT_THRESHOLD = 25
+    light_is_on = False
+
+    cpx.pixels.brightness = 0.3
+    cpx.pixels.fill((0, 0, 0))
+    cpx.pixels.show()
+
+    while True:
+        light_level = cpx.light
+
+        if light_level < DARK_THRESHOLD and not light_is_on:
+            light_is_on = True
+            cpx.pixels.fill((255, 180, 90))
+            cpx.pixels.show()
+        elif light_level > BRIGHT_THRESHOLD and light_is_on:
+            light_is_on = False
+            cpx.pixels.fill((0, 0, 0))
+            cpx.pixels.show()
+
+        time.sleep(0.2)

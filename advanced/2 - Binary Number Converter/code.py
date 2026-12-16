@@ -30,4 +30,65 @@ while True:
     # - Processing data
     # - Updating outputs
     # - And so on
-    pass
+
+    # Binary Number Converter
+    from adafruit_circuitplayground.express import cpx
+    import time
+
+    bits = []
+    last_a = cpx.button_a
+    last_b = cpx.button_b
+
+    cpx.pixels.brightness = 0.3
+    cpx.pixels.fill((0, 0, 0))
+    cpx.pixels.show()
+
+    print("Button A enters 0 | Button B enters 1")
+    print("Enter ten bits, starting with the most significant bit")
+
+    while True:
+        current_a = cpx.button_a
+        current_b = cpx.button_b
+        new_bit = None
+
+        if current_a and not last_a and current_b and not last_b:
+            print("Press one button at a time")
+        elif current_a and not last_a:
+            new_bit = 0
+        elif current_b and not last_b:
+            new_bit = 1
+
+        if new_bit is not None:
+            bits.append(new_bit)
+            pixel_index = len(bits) - 1
+
+            # Red represents 0 and green represents 1
+            if new_bit == 0:
+                cpx.pixels[pixel_index] = (255, 0, 0)
+            else:
+                cpx.pixels[pixel_index] = (0, 255, 0)
+
+            cpx.pixels.show()
+            print("Entered bit", len(bits), ":", new_bit)
+
+            if len(bits) == 10:
+                decimal_value = 0
+                binary_number = ""
+
+                # Convert the bits to decimal from left to right
+                for bit in bits:
+                    decimal_value = decimal_value * 2 + bit
+                    binary_number += str(bit)
+
+                print("Binary:", binary_number)
+                print("Decimal:", decimal_value)
+                time.sleep(2)
+
+                bits = []
+                cpx.pixels.fill((0, 0, 0))
+                cpx.pixels.show()
+                print("Enter the next ten-bit number")
+
+        last_a = current_a
+        last_b = current_b
+        time.sleep(0.02)

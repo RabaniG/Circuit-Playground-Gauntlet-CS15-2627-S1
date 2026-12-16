@@ -25,4 +25,33 @@ while True:
     # - Processing data
     # - Updating outputs
     # - And so on
-    pass
+
+    # Accelerometer Color Mixer
+    from adafruit_circuitplayground.express import cpx
+    import time
+
+    cpx.pixels.brightness = 0.3
+
+
+    # Convert acceleration to an RGB color from 0 to 255 (from online resources)
+    def acceleration_to_color(value):
+        color_value = int((value + 9.8) * 255 / 19.6)
+
+        if color_value < 0:
+            return 0
+        if color_value > 255:
+            return 255
+        return color_value
+
+
+    while True:
+        x, y, z = cpx.acceleration
+
+        red = acceleration_to_color(x)
+        green = acceleration_to_color(y)
+        blue = acceleration_to_color(z)
+
+        cpx.pixels.fill((red, green, blue))
+        cpx.pixels.show()
+
+        time.sleep(0.05)
